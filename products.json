@@ -1,0 +1,19 @@
+{
+  "stores": [
+    {"id": "amazon",   "name": "أمازون السعودية", "scrape": true,  "search_url": "https://www.amazon.sa/s?k={q}"},
+    {"id": "noon",     "name": "نون",            "scrape": true,  "search_url": "https://www.noon.com/saudi-ar/search/?q={q}"},
+    {"id": "blackbox", "name": "بلاك بوكس",      "scrape": true,  "search_url": "https://www.blackbox.com.sa/"},
+    {"id": "extra",    "name": "إكسترا",         "scrape": false, "search_url": "https://www.extra.com/ar-sa/search/?text={q}"},
+    {"id": "jarir",    "name": "جرير",           "scrape": false, "search_url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q={q}"}
+  ],
+  "products": [
+    {"id": "iphone-16", "name": "آيفون 16", "spec": "128 جيجابايت", "category": "هواتف", "urls": {}},
+    {"id": "iphone-16-pro-max", "name": "آيفون 16 برو ماكس", "spec": "256 جيجابايت", "category": "هواتف", "urls": {}},
+    {"id": "galaxy-s25-ultra", "name": "سامسونج جالكسي S25 ألترا", "spec": "256 جيجابايت", "category": "هواتف", "urls": {}},
+    {"id": "macbook-air-m3", "name": "ماك بوك إير M3", "spec": "13 بوصة، 256 جيجابايت", "category": "لابتوبات", "urls": {}},
+    {"id": "airpods-pro-2", "name": "سماعات AirPods Pro 2", "spec": "USB-C", "category": "صوتيات", "urls": {}},
+    {"id": "ps5-slim", "name": "بلايستيشن 5 سليم", "spec": "قرص، 1 تيرابايت", "category": "ألعاب", "urls": {}},
+    {"id": "samsung-tv-55", "name": "تلفزيون سامسونج Crystal UHD", "spec": "55 بوصة", "category": "تلفزيونات", "urls": {}},
+    {"id": "apple-watch-se", "name": "ساعة Apple Watch SE", "spec": "44 مم", "category": "ساعات", "urls": {}}
+  ]
+}

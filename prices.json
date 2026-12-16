@@ -1,0 +1,385 @@
+{
+ "generated_at": "2026-12-16T10:20:47+00:00",
+ "sample": true,
+ "stores": [
+  {
+   "id": "amazon",
+   "name": "أمازون السعودية",
+   "mode": "auto"
+  },
+  {
+   "id": "noon",
+   "name": "نون",
+   "mode": "auto"
+  },
+  {
+   "id": "blackbox",
+   "name": "بلاك بوكس",
+   "mode": "auto"
+  },
+  {
+   "id": "extra",
+   "name": "إكسترا",
+   "mode": "manual"
+  },
+  {
+   "id": "jarir",
+   "name": "جرير",
+   "mode": "manual"
+  }
+ ],
+ "products": [
+  {
+   "id": "iphone-16",
+   "name": "آيفون 16",
+   "spec": "128 جيجابايت",
+   "category": "هواتف",
+   "offers": [
+    {
+     "price": 3349,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20128%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 3299,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20128%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 3399,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "blackbox",
+     "url": "https://www.blackbox.com.sa/"
+    },
+    {
+     "price": 3379,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20128%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 3399,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "jarir",
+     "url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20128%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    }
+   ]
+  },
+  {
+   "id": "iphone-16-pro-max",
+   "name": "آيفون 16 برو ماكس",
+   "spec": "256 جيجابايت",
+   "category": "هواتف",
+   "offers": [
+    {
+     "price": 5249,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20%D8%A8%D8%B1%D9%88%20%D9%85%D8%A7%D9%83%D8%B3%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 5199,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20%D8%A8%D8%B1%D9%88%20%D9%85%D8%A7%D9%83%D8%B3%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 5299,
+     "in_stock": false,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "blackbox",
+     "url": "https://www.blackbox.com.sa/"
+    },
+    {
+     "price": 5279,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20%D8%A8%D8%B1%D9%88%20%D9%85%D8%A7%D9%83%D8%B3%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 5299,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "jarir",
+     "url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q=%D8%A2%D9%8A%D9%81%D9%88%D9%86%2016%20%D8%A8%D8%B1%D9%88%20%D9%85%D8%A7%D9%83%D8%B3%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    }
+   ]
+  },
+  {
+   "id": "galaxy-s25-ultra",
+   "name": "سامسونج جالكسي S25 ألترا",
+   "spec": "256 جيجابايت",
+   "category": "هواتف",
+   "offers": [
+    {
+     "price": 4799,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A%20S25%20%D8%A3%D9%84%D8%AA%D8%B1%D8%A7%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 4849,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A%20S25%20%D8%A3%D9%84%D8%AA%D8%B1%D8%A7%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 4899,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "blackbox",
+     "url": "https://www.blackbox.com.sa/"
+    },
+    {
+     "price": 4749,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A%20S25%20%D8%A3%D9%84%D8%AA%D8%B1%D8%A7%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 4899,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "jarir",
+     "url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q=%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20%D8%AC%D8%A7%D9%84%D9%83%D8%B3%D9%8A%20S25%20%D8%A3%D9%84%D8%AA%D8%B1%D8%A7%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    }
+   ]
+  },
+  {
+   "id": "macbook-air-m3",
+   "name": "ماك بوك إير M3",
+   "spec": "13 بوصة، 256 جيجابايت",
+   "category": "لابتوبات",
+   "offers": [
+    {
+     "price": 4499,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D9%85%D8%A7%D9%83%20%D8%A8%D9%88%D9%83%20%D8%A5%D9%8A%D8%B1%20M3%2013%20%D8%A8%D9%88%D8%B5%D8%A9%D8%8C%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 4549,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D9%85%D8%A7%D9%83%20%D8%A8%D9%88%D9%83%20%D8%A5%D9%8A%D8%B1%20M3%2013%20%D8%A8%D9%88%D8%B5%D8%A9%D8%8C%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 4599,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D9%85%D8%A7%D9%83%20%D8%A8%D9%88%D9%83%20%D8%A5%D9%8A%D8%B1%20M3%2013%20%D8%A8%D9%88%D8%B5%D8%A9%D8%8C%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 4449,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "jarir",
+     "url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q=%D9%85%D8%A7%D9%83%20%D8%A8%D9%88%D9%83%20%D8%A5%D9%8A%D8%B1%20M3%2013%20%D8%A8%D9%88%D8%B5%D8%A9%D8%8C%20256%20%D8%AC%D9%8A%D8%AC%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    }
+   ]
+  },
+  {
+   "id": "airpods-pro-2",
+   "name": "سماعات AirPods Pro 2",
+   "spec": "USB-C",
+   "category": "صوتيات",
+   "offers": [
+    {
+     "price": 869,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%20AirPods%20Pro%202%20USB-C"
+    },
+    {
+     "price": 849,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%20AirPods%20Pro%202%20USB-C"
+    },
+    {
+     "price": 899,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "blackbox",
+     "url": "https://www.blackbox.com.sa/"
+    },
+    {
+     "price": 879,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%20AirPods%20Pro%202%20USB-C"
+    },
+    {
+     "price": 899,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "jarir",
+     "url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q=%D8%B3%D9%85%D8%A7%D8%B9%D8%A7%D8%AA%20AirPods%20Pro%202%20USB-C"
+    }
+   ]
+  },
+  {
+   "id": "ps5-slim",
+   "name": "بلايستيشن 5 سليم",
+   "spec": "قرص، 1 تيرابايت",
+   "category": "ألعاب",
+   "offers": [
+    {
+     "price": 1849,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D8%A8%D9%84%D8%A7%D9%8A%D8%B3%D8%AA%D9%8A%D8%B4%D9%86%205%20%D8%B3%D9%84%D9%8A%D9%85%20%D9%82%D8%B1%D8%B5%D8%8C%201%20%D8%AA%D9%8A%D8%B1%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 1899,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D8%A8%D9%84%D8%A7%D9%8A%D8%B3%D8%AA%D9%8A%D8%B4%D9%86%205%20%D8%B3%D9%84%D9%8A%D9%85%20%D9%82%D8%B1%D8%B5%D8%8C%201%20%D8%AA%D9%8A%D8%B1%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 1799,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D8%A8%D9%84%D8%A7%D9%8A%D8%B3%D8%AA%D9%8A%D8%B4%D9%86%205%20%D8%B3%D9%84%D9%8A%D9%85%20%D9%82%D8%B1%D8%B5%D8%8C%201%20%D8%AA%D9%8A%D8%B1%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    },
+    {
+     "price": 1829,
+     "in_stock": false,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "jarir",
+     "url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q=%D8%A8%D9%84%D8%A7%D9%8A%D8%B3%D8%AA%D9%8A%D8%B4%D9%86%205%20%D8%B3%D9%84%D9%8A%D9%85%20%D9%82%D8%B1%D8%B5%D8%8C%201%20%D8%AA%D9%8A%D8%B1%D8%A7%D8%A8%D8%A7%D9%8A%D8%AA"
+    }
+   ]
+  },
+  {
+   "id": "samsung-tv-55",
+   "name": "تلفزيون سامسونج Crystal UHD",
+   "spec": "55 بوصة",
+   "category": "تلفزيونات",
+   "offers": [
+    {
+     "price": 1749,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20Crystal%20UHD%2055%20%D8%A8%D9%88%D8%B5%D8%A9"
+    },
+    {
+     "price": 1699,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20Crystal%20UHD%2055%20%D8%A8%D9%88%D8%B5%D8%A9"
+    },
+    {
+     "price": 1799,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "blackbox",
+     "url": "https://www.blackbox.com.sa/"
+    },
+    {
+     "price": 1679,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20Crystal%20UHD%2055%20%D8%A8%D9%88%D8%B5%D8%A9"
+    }
+   ]
+  },
+  {
+   "id": "apple-watch-se",
+   "name": "ساعة Apple Watch SE",
+   "spec": "44 مم",
+   "category": "ساعات",
+   "offers": [
+    {
+     "price": 979,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "amazon",
+     "url": "https://www.amazon.sa/s?k=%D8%B3%D8%A7%D8%B9%D8%A9%20Apple%20Watch%20SE%2044%20%D9%85%D9%85"
+    },
+    {
+     "price": 959,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "fallback",
+     "store": "noon",
+     "url": "https://www.noon.com/saudi-ar/search/?q=%D8%B3%D8%A7%D8%B9%D8%A9%20Apple%20Watch%20SE%2044%20%D9%85%D9%85"
+    },
+    {
+     "price": 999,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "extra",
+     "url": "https://www.extra.com/ar-sa/search/?text=%D8%B3%D8%A7%D8%B9%D8%A9%20Apple%20Watch%20SE%2044%20%D9%85%D9%85"
+    },
+    {
+     "price": 989,
+     "in_stock": true,
+     "updated_at": "2026-12-16",
+     "source": "manual",
+     "store": "jarir",
+     "url": "https://www.jarir.com/sa-ar/catalogsearch/result/?q=%D8%B3%D8%A7%D8%B9%D8%A9%20Apple%20Watch%20SE%2044%20%D9%85%D9%85"
+    }
+   ]
+  }
+ ]
+}

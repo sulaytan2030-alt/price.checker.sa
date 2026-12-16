@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>كاشف الأسعار</title>
+<meta name="claude:search" content="موقع عربي لمقارنة أسعار المنتجات بين المتاجر الإلكترونية في السعودية. تختار منتجاً مثل آيفون فتظهر أسعاره في عدة متاجر مرتبة من الأرخص مع رابط المتجر. يشبه مواقع مقارنة الأسعار.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: ترويسة، شريط بحث وتصنيفات، شبكة منتجات للاختيار، ثم لوحة مقارنة تبدأ بالأرخص. */
+:root {
+  --bg: #F4F8F6; --surface: #FFFFFF; --ink: #12201A; --muted: #587066; --line: #D9E4DE;
+  --accent: #0A7A55; --accent-ink: #FFFFFF; --accent-soft: #E0F3E9;
+  --warn: #7A5200; --warn-soft: #FBF0D3;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1511; --surface: #15201A; --ink: #E7F0EA; --muted: #93A89D; --line: #25352C;
+    --accent: #3FCB93; --accent-ink: #052418; --accent-soft: #123327;
+    --warn: #F0C25A; --warn-soft: #382E10; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1511; --surface: #15201A; --ink: #E7F0EA; --muted: #93A89D; --line: #25352C;
+  --accent: #3FCB93; --accent-ink: #052418; --accent-soft: #123327;
+  --warn: #F0C25A; --warn-soft: #382E10; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+#app { max-width: 1040px; margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+header { display: flex; flex-direction: column; gap: 4px; }
+.brand { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; color: var(--accent); }
+.tagline { color: var(--muted); margin: 0; }
+.notice { background: var(--warn-soft); color: var(--warn); padding: 10px 14px; border-radius: 6px; font-size: .9rem; }
+
+.controls { display: flex; flex-direction: column; gap: 12px; }
+.search { width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 6px 14px; background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.pick { text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pick:hover { border-color: var(--accent); }
+.pick[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.pick .cat { font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
+.pick .name { font-weight: 600; }
+.pick .spec { font-size: .88rem; color: var(--muted); }
+.pick .from { margin-top: 8px; font-size: .88rem; color: var(--muted); }
+.pick .from b { color: var(--accent); font-size: 1rem; }
+.empty { color: var(--muted); padding: 24px 0; }
+
+.compare { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: clamp(14px, 3vw, 24px); display: flex; flex-direction: column; gap: 16px; }
+.compare-head { display: flex; flex-direction: column; gap: 2px; }
+.compare-head h2 { font-size: 1.4rem; }
+.compare-head p { margin: 0; color: var(--muted); }
+.offers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.offer.best { background: var(--accent-soft); border-color: var(--accent); }
+.offer.out { opacity: .6; }
+.store { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.store-name { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.badge { font-size: .75rem; padding: 1px 8px; border-radius: 4px; background: var(--line); color: var(--muted); font-weight: 500; }
+.badge.best { background: var(--accent); color: var(--accent-ink); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.meta { font-size: .82rem; color: var(--muted); }
+.price { text-align: end; display: flex; flex-direction: column; align-items: flex-end; }
+.price b { font-family: var(--font-display); font-size: 1.3rem; }
+.best .price b { color: var(--accent); font-size: 1.5rem; }
+.price small { color: var(--muted); font-size: .8rem; }
+.go { display: inline-block; text-decoration: none; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); font-weight: 500; white-space: nowrap; }
+.best .go { background: var(--accent); color: var(--accent-ink); }
+.go:hover { text-decoration: underline; }
+.foot { color: var(--muted); font-size: .85rem; display: flex; flex-direction: column; gap: 4px; }
+.foot p { margin: 0; }
+@media (max-width: 520px) {
+  .offer { grid-template-columns: minmax(0, 1fr) auto; }
+  .go { grid-column: 1 / -1; text-align: center; }
+}
+@media (prefers-reduced-motion: no-preference) { .pick, .chip, .go { transition: border-color .15s, background-color .15s; } }
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+  <header>
+    <h1 class="brand">كاشف الأسعار</h1>
+    <p class="tagline">اختر منتجاً وقارن سعره بين المتاجر الإلكترونية في السعودية. الأرخص يظهر أولاً.</p>
+  </header>
+  <div id="notice" class="notice" hidden></div>
+  <section class="controls" aria-label="البحث والتصنيف">
+    <input id="q" class="search" type="search" placeholder="ابحث عن منتج، مثل آيفون" aria-label="ابحث عن منتج">
+    <div id="chips" class="chips"></div>
+  </section>
+  <section id="picker" class="picker" aria-label="المنتجات"></section>
+  <section id="compare" class="compare" aria-live="polite" hidden></section>
+  <footer id="foot" class="foot"></footer>
+</div>
+
+<script>
+(function () {
+  var state = { data: null, cat: "الكل", q: "", sel: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var money = function (n) { return Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 }); };
+  var DAY = 864e5;
+
+  function offersOf(p) {
+    return p.offers.slice().sort(function (a, b) {
+      if (a.in_stock !== b.in_stock) return a.in_stock ? -1 : 1;
+      return a.price - b.price;
+    });
+  }
+  function lowest(p) {
+    var ok = p.offers.filter(function (o) { return o.in_stock; });
+    return ok.length ? Math.min.apply(null, ok.map(function (o) { return o.price; })) : null;
+  }
+  function ago(iso) {
+    var d = Date.now() - new Date(iso).getTime();
+    if (isNaN(d)) return "";
+    var h = Math.floor(d / 36e5);
+    if (h < 1) return "قبل أقل من ساعة";
+    if (h < 24) return "قبل " + h + " ساعة";
+    var days = Math.floor(h / 24);
+    return days === 1 ? "قبل يوم" : "قبل " + days + " أيام";
+  }
+
+  function renderChips() {
+    var cats = ["الكل"];
+    state.data.products.forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
+    $("chips").innerHTML = cats.map(function (c) {
+      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === state.cat) + '">' + esc(c) + "</button>";
+    }).join("");
+  }
+
+  function renderPicker() {
+    var q = state.q.trim().toLowerCase();
+    var list = state.data.products.filter(function (p) {
+      return (state.cat === "الكل" || p.category === state.cat) &&
+        (!q || (p.name + " " + p.spec).toLowerCase().indexOf(q) >= 0);
+    });
+    $("picker").innerHTML = list.length ? list.map(function (p) {
+      var low = lowest(p);
+      return '<button type="button" class="pick" data-id="' + esc(p.id) + '" aria-pressed="' + (p.id === state.sel) + '">' +
+        '<span class="cat">' + esc(p.category) + '</span><span class="name">' + esc(p.name) + '</span>' +
+        '<span class="spec">' + esc(p.spec) + '</span>' +
+        '<span class="from">' + (low ? 'يبدأ من <b class="num">' + money(low) + '</b> ر.س' : 'غير متوفر حالياً') + '</span></button>';
+    }).join("") : '<p class="empty">لا توجد منتجات تطابق بحثك.</p>';
+  }
+
+  function renderCompare() {
+    var box = $("compare");
+    var p = state.data.products.filter(function (x) { return x.id === state.sel; })[0];
+    if (!p) { box.hidden = true; return; }
+    var storeById = {};
+    state.data.stores.forEach(function (s) { storeById[s.id] = s; });
+    var list = offersOf(p);
+    var inStock = list.filter(function (o) { return o.in_stock; });
+    var best = inStock[0];
+    var highest = inStock.length ? inStock[inStock.length - 1].price : 0;
+    var head = '<div class="compare-head"><h2>' + esc(p.name) + '</h2><p>' + esc(p.spec) + '</p>';
+    if (best) {
+      var save = highest - best.price;
+      head += '<p>الأرخص في <b>' + esc(storeById[best.store].name) + '</b>' +
+        (save > 0 ? ' ويوفّر <b class="num">' + money(save) + '</b> ر.س عن أعلى سعر' : '') + '</p>';
+    }
+    head += "</div>";
+    var rows = list.map(function (o) {
+      var isBest = best && o === best;
+      var s = storeById[o.store];
+      var stale = Date.now() - new Date(o.updated_at).getTime() > 2 * DAY;
+      var badges = "";
+      if (isBest) badges += '<span class="badge best">الأرخص</span>';
+      if (!o.in_stock) badges += '<span class="badge">غير متوفر</span>';
+      if (o.source === "manual") badges += '<span class="badge">تحديث يدوي</span>';
+      if (o.source === "fallback") badges += '<span class="badge">آخر سعر معروف</span>';
+      if (stale) badges += '<span class="badge warn">قد يكون قديماً</span>';
+      var diff = best && !isBest && o.in_stock ? '<small>+<span class="num">' + money(o.price - best.price) + '</span> ر.س عن الأرخص</small>' : "";
+      return '<li class="offer' + (isBest ? " best" : "") + (o.in_stock ? "" : " out") + '">' +
+        '<div class="store"><span class="store-name">' + esc(s.name) + badges + '</span>' +
+        '<span class="meta">آخر تحديث ' + esc(ago(o.updated_at)) + '</span></div>' +
+        '<div class="price"><b><span class="num">' + money(o.price) + '</span> ر.س</b>' + diff + '</div>' +
+        '<a class="go" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer">اذهب للمتجر</a></li>';
+    }).join("");
+    box.innerHTML = head + '<ol class="offers">' + rows + "</ol>";
+    box.hidden = false;
+  }
+
+  function renderFoot() {
+    var manual = state.data.stores.filter(function (s) { return s.mode === "manual"; }).map(function (s) { return s.name; });
+    var html = "<p>تُحدَّث الأسعار مرة واحدة كل 24 ساعة. تحقق من السعر النهائي في صفحة المتجر قبل الشراء.</p>";
+    if (manual.length) html += "<p>أسعار " + esc(manual.join(" و")) + " تُدخل يدوياً أو من بيانات رسمية، لأن المتجر لا يسمح بالجمع الآلي.</p>";
+    $("foot").innerHTML = html;
+    if (state.data.sample) {
+      var n = $("notice"); n.hidden = false;
+      n.textContent = "الأسعار المعروضة حالياً أمثلة تجريبية لتجربة الموقع. تظهر الأسعار الحقيقية بعد تشغيل سكربت التحديث.";
+    }
+  }
+
+  function select(id) {
+    state.sel = id;
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    renderPicker(); renderCompare();
+    var c = $("compare");
+    if (!c.hidden && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cat]"); if (!b) return;
+    state.cat = b.getAttribute("data-cat"); renderChips(); renderPicker();
+  });
+  $("picker").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-id]"); if (b) select(b.getAttribute("data-id"));
+  });
+  $("q").addEventListener("input", function (e) { state.q = e.target.value; renderPicker(); });
+
+  fetch("data/prices.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    state.data = d;
+    renderChips(); renderPicker(); renderFoot();
+    var fromHash = (location.hash || "").slice(1);
+    var first = d.products.filter(function (p) { return p.id === fromHash; })[0] || d.products[0];
+    if (first) { state.sel = first.id; renderPicker(); renderCompare(); }
+  }).catch(function () {
+    $("picker").innerHTML = '<p class="empty">تعذّر تحميل الأسعار. حدّث الصفحة بعد قليل.</p>';
+  });
+})();
+</script>
+
+</body></html>

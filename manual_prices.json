@@ -1,0 +1,57 @@
+{
+  "_sample": true,
+  "prices": {
+    "iphone-16": {
+      "amazon":   {"price": 3349, "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 3299, "in_stock": true,  "updated_at": "2026-12-16"},
+      "blackbox": {"price": 3399, "in_stock": true,  "updated_at": "2026-12-16"},
+      "extra":    {"price": 3379, "in_stock": true,  "updated_at": "2026-12-16"},
+      "jarir":    {"price": 3399, "in_stock": true,  "updated_at": "2026-12-16"}
+    },
+    "iphone-16-pro-max": {
+      "amazon":   {"price": 5249, "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 5199, "in_stock": true,  "updated_at": "2026-12-16"},
+      "blackbox": {"price": 5299, "in_stock": false, "updated_at": "2026-12-16"},
+      "extra":    {"price": 5279, "in_stock": true,  "updated_at": "2026-12-16"},
+      "jarir":    {"price": 5299, "in_stock": true,  "updated_at": "2026-12-16"}
+    },
+    "galaxy-s25-ultra": {
+      "amazon":   {"price": 4799, "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 4849, "in_stock": true,  "updated_at": "2026-12-16"},
+      "blackbox": {"price": 4899, "in_stock": true,  "updated_at": "2026-12-16"},
+      "extra":    {"price": 4749, "in_stock": true,  "updated_at": "2026-12-16"},
+      "jarir":    {"price": 4899, "in_stock": true,  "updated_at": "2026-12-16"}
+    },
+    "macbook-air-m3": {
+      "amazon":   {"price": 4499, "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 4549, "in_stock": true,  "updated_at": "2026-12-16"},
+      "extra":    {"price": 4599, "in_stock": true,  "updated_at": "2026-12-16"},
+      "jarir":    {"price": 4449, "in_stock": true,  "updated_at": "2026-12-16"}
+    },
+    "airpods-pro-2": {
+      "amazon":   {"price": 869,  "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 849,  "in_stock": true,  "updated_at": "2026-12-16"},
+      "blackbox": {"price": 899,  "in_stock": true,  "updated_at": "2026-12-16"},
+      "extra":    {"price": 879,  "in_stock": true,  "updated_at": "2026-12-16"},
+      "jarir":    {"price": 899,  "in_stock": true,  "updated_at": "2026-12-16"}
+    },
+    "ps5-slim": {
+      "amazon":   {"price": 1849, "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 1899, "in_stock": true,  "updated_at": "2026-12-16"},
+      "extra":    {"price": 1799, "in_stock": true,  "updated_at": "2026-12-16"},
+      "jarir":    {"price": 1829, "in_stock": false, "updated_at": "2026-12-16"}
+    },
+    "samsung-tv-55": {
+      "amazon":   {"price": 1749, "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 1699, "in_stock": true,  "updated_at": "2026-12-16"},
+      "blackbox": {"price": 1799, "in_stock": true,  "updated_at": "2026-12-16"},
+      "extra":    {"price": 1679, "in_stock": true,  "updated_at": "2026-12-16"}
+    },
+    "apple-watch-se": {
+      "amazon":   {"price": 979,  "in_stock": true,  "updated_at": "2026-12-16"},
+      "noon":     {"price": 959,  "in_stock": true,  "updated_at": "2026-12-16"},
+      "extra":    {"price": 999,  "in_stock": true,  "updated_at": "2026-12-16"},
+      "jarir":    {"price": 989,  "in_stock": true,  "updated_at": "2026-12-16"}
+    }
+  }
+}
